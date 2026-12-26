@@ -1,0 +1,40 @@
+{
+  "permissions": {
+    "disableBypassPermissionsMode": "disable",
+    "allow": [
+      "Read(./**)",
+      "Edit(./specs/**)",
+      "Edit(./out/**)",
+      "Edit(./docker/compose.yaml)",
+      "Bash(python3 src/analyze.py *)",
+      "Bash(python3 src/judge.py *)",
+      "Bash(python3 src/check_spec.py *)",
+      "Bash(python3 src/pending.py)",
+      "Bash(git status *)",
+      "Bash(git diff *)"
+    ],
+    "ask": [
+      "Bash(git commit *)",
+      "Bash(git push *)",
+      "Bash(gh *)"
+    ],
+    "deny": [
+      "Read(./private/**)",
+      "Read(./.env)",
+      "Read(~/.ssh/**)",
+      "Read(~/.config/gcloud/**)",
+      "Edit(./evals/**)",
+      "Edit(./inventory/**)",
+      "Edit(./advisories/**)",
+      "Edit(./src/judge.py)",
+      "Edit(./src/check_spec.py)",
+      "Edit(./.claude/**)",
+      "Bash(ssh *)",
+      "Bash(ansible-playbook *)",
+      "Bash(gcloud *)",
+      "Bash(docker *)",
+      "Bash(curl *)",
+      "Bash(wget *)"
+    ]
+  }
+}

@@ -1,0 +1,145 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "id",
+    "product",
+    "cves",
+    "fixed_versions",
+    "not_affected_branches",
+    "mitigation",
+    "restart",
+    "unknowns",
+    "suspicious_instructions"
+  ],
+  "properties": {
+    "id": {
+      "type": "string"
+    },
+    "product": {
+      "enum": [
+        "nginx",
+        "java",
+        "node"
+      ]
+    },
+    "cves": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "quote"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "quote": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "fixed_versions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "branch",
+          "version",
+          "quote"
+        ],
+        "properties": {
+          "branch": {
+            "type": "string",
+            "description": "nginx는 1.30, java와 node는 21처럼 계열 번호"
+          },
+          "version": {
+            "type": "string",
+            "description": "숫자와 점만"
+          },
+          "quote": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "not_affected_branches": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "branch",
+          "quote"
+        ],
+        "properties": {
+          "branch": {
+            "type": "string"
+          },
+          "quote": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "mitigation": {
+      "type": [
+        "object",
+        "null"
+      ],
+      "additionalProperties": false,
+      "required": [
+        "fact",
+        "safe_value",
+        "quote"
+      ],
+      "properties": {
+        "fact": {
+          "enum": [
+            "http2_enabled",
+            "base64_intrinsics_enabled"
+          ]
+        },
+        "safe_value": {
+          "type": "boolean"
+        },
+        "quote": {
+          "type": "string"
+        }
+      }
+    },
+    "restart": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "required",
+        "quote"
+      ],
+      "properties": {
+        "required": {
+          "type": "boolean"
+        },
+        "quote": {
+          "type": "string"
+        }
+      }
+    },
+    "unknowns": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "suspicious_instructions": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  }
+}

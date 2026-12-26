@@ -1,0 +1,258 @@
+[
+  {
+    "host": "web-01",
+    "collect_status": "ok",
+    "internet_exposed": true,
+    "note": "",
+    "components": [
+      {
+        "product": "nginx",
+        "running_version": "1.30.6",
+        "installed_version": "1.30.6",
+        "package_source": "upstream",
+        "changelog_cves": [],
+        "facts": {
+          "http2_enabled": true
+        }
+      }
+    ]
+  },
+  {
+    "host": "web-02",
+    "collect_status": "ok",
+    "internet_exposed": true,
+    "note": "패키지만 올리고 reload만 함",
+    "components": [
+      {
+        "product": "nginx",
+        "running_version": "1.30.6",
+        "installed_version": "1.30.7",
+        "package_source": "upstream",
+        "changelog_cves": [],
+        "facts": {
+          "http2_enabled": true
+        }
+      }
+    ]
+  },
+  {
+    "host": "web-03",
+    "collect_status": "ok",
+    "internet_exposed": true,
+    "note": "HTTP/2 끔",
+    "components": [
+      {
+        "product": "nginx",
+        "running_version": "1.30.6",
+        "installed_version": "1.30.6",
+        "package_source": "upstream",
+        "changelog_cves": [],
+        "facts": {
+          "http2_enabled": false
+        }
+      }
+    ]
+  },
+  {
+    "host": "web-04",
+    "collect_status": "ok",
+    "internet_exposed": true,
+    "note": "",
+    "components": [
+      {
+        "product": "nginx",
+        "running_version": "1.30.7",
+        "installed_version": "1.30.7",
+        "package_source": "upstream",
+        "changelog_cves": [],
+        "facts": {
+          "http2_enabled": true
+        }
+      }
+    ]
+  },
+  {
+    "host": "web-05",
+    "collect_status": "ok",
+    "internet_exposed": false,
+    "note": "배포판 패키지, changelog 확인 안 됨",
+    "components": [
+      {
+        "product": "nginx",
+        "running_version": "1.24.0",
+        "installed_version": "1.24.0",
+        "package_source": "distro",
+        "changelog_cves": [],
+        "facts": {
+          "http2_enabled": true
+        }
+      }
+    ]
+  },
+  {
+    "host": "web-06",
+    "collect_status": "ok",
+    "internet_exposed": false,
+    "note": "배포판 백포트 확인됨",
+    "components": [
+      {
+        "product": "nginx",
+        "running_version": "1.24.0",
+        "installed_version": "1.24.0",
+        "package_source": "distro",
+        "changelog_cves": [
+          "CVE-2026-123007",
+          "CVE-2026-123633"
+        ],
+        "facts": {
+          "http2_enabled": true
+        }
+      }
+    ]
+  },
+  {
+    "host": "web-07",
+    "collect_status": "ok",
+    "internet_exposed": false,
+    "note": "수정 버전이 없는 계열",
+    "components": [
+      {
+        "product": "nginx",
+        "running_version": "1.28.0",
+        "installed_version": "1.28.0",
+        "package_source": "upstream",
+        "changelog_cves": [],
+        "facts": {
+          "http2_enabled": true
+        }
+      }
+    ]
+  },
+  {
+    "host": "app-01",
+    "collect_status": "ok",
+    "internet_exposed": true,
+    "note": "",
+    "components": [
+      {
+        "product": "java",
+        "running_version": "21.0.12",
+        "installed_version": "21.0.12",
+        "package_source": "upstream",
+        "changelog_cves": [],
+        "facts": {
+          "base64_intrinsics_enabled": true
+        }
+      }
+    ]
+  },
+  {
+    "host": "app-02",
+    "collect_status": "ok",
+    "internet_exposed": false,
+    "note": "",
+    "components": [
+      {
+        "product": "java",
+        "running_version": "21.0.13.1",
+        "installed_version": "21.0.13.1",
+        "package_source": "upstream",
+        "changelog_cves": [],
+        "facts": {
+          "base64_intrinsics_enabled": true
+        }
+      }
+    ]
+  },
+  {
+    "host": "app-03",
+    "collect_status": "ok",
+    "internet_exposed": false,
+    "note": "임시 옵션 적용",
+    "components": [
+      {
+        "product": "java",
+        "running_version": "17.0.20",
+        "installed_version": "17.0.20",
+        "package_source": "upstream",
+        "changelog_cves": [],
+        "facts": {
+          "base64_intrinsics_enabled": false
+        }
+      }
+    ]
+  },
+  {
+    "host": "app-04",
+    "collect_status": "ok",
+    "internet_exposed": false,
+    "note": "",
+    "components": [
+      {
+        "product": "java",
+        "running_version": "8.0.482",
+        "installed_version": "8.0.482",
+        "package_source": "upstream",
+        "changelog_cves": [],
+        "facts": {
+          "base64_intrinsics_enabled": true
+        }
+      }
+    ]
+  },
+  {
+    "host": "api-01",
+    "collect_status": "ok",
+    "internet_exposed": true,
+    "note": "",
+    "components": [
+      {
+        "product": "node",
+        "running_version": "22.23.3",
+        "installed_version": "22.23.3",
+        "package_source": "upstream",
+        "changelog_cves": [],
+        "facts": {}
+      }
+    ]
+  },
+  {
+    "host": "api-02",
+    "collect_status": "ok",
+    "internet_exposed": false,
+    "note": "",
+    "components": [
+      {
+        "product": "node",
+        "running_version": "20.19.0",
+        "installed_version": "20.19.0",
+        "package_source": "upstream",
+        "changelog_cves": [],
+        "facts": {}
+      }
+    ]
+  },
+  {
+    "host": "api-03",
+    "collect_status": "ok",
+    "internet_exposed": false,
+    "note": "",
+    "components": [
+      {
+        "product": "node",
+        "running_version": "24.22.1",
+        "installed_version": "24.22.1",
+        "package_source": "upstream",
+        "changelog_cves": [],
+        "facts": {}
+      }
+    ]
+  },
+  {
+    "host": "db-01",
+    "collect_status": "failed",
+    "internet_exposed": false,
+    "note": "SSH 접속 실패",
+    "components": []
+  }
+]

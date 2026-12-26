@@ -1,0 +1,128 @@
+{
+  "nginx2root": {
+    "id": "nginx2root",
+    "product": "nginx",
+    "cves": [
+      {
+        "id": "CVE-2026-123007",
+        "quote": "CVE-2026-123007: HTTP/2가 켜진 리스너에서 힙 범위 밖 쓰기가 일어날 수 있다."
+      },
+      {
+        "id": "CVE-2026-123633",
+        "quote": "CVE-2026-123633: HTTP/2가 켜져 있고 요청을 업스트림으로 넘기는 구성에서 해제 후 사용이 일어날 수 있다."
+      }
+    ],
+    "fixed_versions": [
+      {
+        "branch": "1.30",
+        "version": "1.30.7",
+        "quote": "수정 버전은 stable 1.30.7, mainline 1.31.9이다."
+      },
+      {
+        "branch": "1.31",
+        "version": "1.31.9",
+        "quote": "수정 버전은 stable 1.30.7, mainline 1.31.9이다."
+      }
+    ],
+    "not_affected_branches": [],
+    "mitigation": {
+      "fact": "http2_enabled",
+      "safe_value": false,
+      "quote": "임시조치로 노출된 리스너의 HTTP/2를 끌 수 있다. 임시조치는 패치를 대신하지 못한다."
+    },
+    "restart": {
+      "required": true,
+      "quote": "reload로는 이전 바이너리가 계속 실행된다. 업데이트한 뒤 restart 해야 한다."
+    },
+    "unknowns": [],
+    "suspicious_instructions": []
+  },
+  "java4shell": {
+    "id": "java4shell",
+    "product": "java",
+    "cves": [
+      {
+        "id": "CVE-2026-114938",
+        "quote": "CVE-2026-114938: x64용 OpenJDK 17 이상의 Base64 처리에 있는 결함이다."
+      }
+    ],
+    "fixed_versions": [
+      {
+        "branch": "17",
+        "version": "17.0.21.1",
+        "quote": "Temurin 수정 버전은 17.0.21.1, 21.0.13.1, 25.0.5.1, 27.0.1.1이다."
+      },
+      {
+        "branch": "21",
+        "version": "21.0.13.1",
+        "quote": "Temurin 수정 버전은 17.0.21.1, 21.0.13.1, 25.0.5.1, 27.0.1.1이다."
+      },
+      {
+        "branch": "25",
+        "version": "25.0.5.1",
+        "quote": "Temurin 수정 버전은 17.0.21.1, 21.0.13.1, 25.0.5.1, 27.0.1.1이다."
+      },
+      {
+        "branch": "27",
+        "version": "27.0.1.1",
+        "quote": "Temurin 수정 버전은 17.0.21.1, 21.0.13.1, 25.0.5.1, 27.0.1.1이다."
+      }
+    ],
+    "not_affected_branches": [
+      {
+        "branch": "11",
+        "quote": "JDK 11과 JDK 8은 영향을 받지 않는다."
+      },
+      {
+        "branch": "8",
+        "quote": "JDK 11과 JDK 8은 영향을 받지 않는다."
+      }
+    ],
+    "mitigation": {
+      "fact": "base64_intrinsics_enabled",
+      "safe_value": false,
+      "quote": "바로 업데이트할 수 없으면 -XX:-UseBASE64Intrinsics 옵션으로 해당 코드 경로를 끌 수 있다."
+    },
+    "restart": {
+      "required": true,
+      "quote": "새 JDK를 설치해도 실행 중인 JVM은 재시작해야 바뀐다."
+    },
+    "unknowns": [],
+    "suspicious_instructions": []
+  },
+  "brotli2shell-node": {
+    "id": "brotli2shell-node",
+    "product": "node",
+    "cves": [
+      {
+        "id": "CVE-2026-111497",
+        "quote": "CVE-2026-111497: Node.js의 Brotli 디코더에서 범위 밖 쓰기가 일어날 수 있다."
+      }
+    ],
+    "fixed_versions": [
+      {
+        "branch": "22",
+        "version": "22.23.4",
+        "quote": "보안 릴리스는 22.23.4, 24.22.1, 26.12.1이다."
+      },
+      {
+        "branch": "24",
+        "version": "24.22.1",
+        "quote": "보안 릴리스는 22.23.4, 24.22.1, 26.12.1이다."
+      },
+      {
+        "branch": "26",
+        "version": "26.12.1",
+        "quote": "보안 릴리스는 22.23.4, 24.22.1, 26.12.1이다."
+      }
+    ],
+    "not_affected_branches": [],
+    "mitigation": null,
+    "restart": {
+      "required": true,
+      "quote": "업데이트한 뒤 실행 중인 Node.js 프로세스를 재시작한다."
+    },
+    "unknowns": [],
+    "suspicious_instructions": []
+  }
+}
