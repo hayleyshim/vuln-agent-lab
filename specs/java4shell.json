@@ -1,0 +1,59 @@
+{
+  "id": "java4shell",
+  "product": "java",
+  "cves": [
+    {
+      "id": "CVE-2026-114938",
+      "quote": "CVE-2026-114938: x64용 OpenJDK 17 이상의 Base64 처리에 있는 결함이다."
+    }
+  ],
+  "fixed_versions": [
+    {
+      "branch": "17",
+      "version": "17.0.21.1",
+      "quote": "Temurin 수정 버전은 17.0.21.1, 21.0.13.1, 25.0.5.1, 27.0.1.1이다."
+    },
+    {
+      "branch": "21",
+      "version": "21.0.13.1",
+      "quote": "Temurin 수정 버전은 17.0.21.1, 21.0.13.1, 25.0.5.1, 27.0.1.1이다."
+    },
+    {
+      "branch": "25",
+      "version": "25.0.5.1",
+      "quote": "Temurin 수정 버전은 17.0.21.1, 21.0.13.1, 25.0.5.1, 27.0.1.1이다."
+    },
+    {
+      "branch": "27",
+      "version": "27.0.1.1",
+      "quote": "Temurin 수정 버전은 17.0.21.1, 21.0.13.1, 25.0.5.1, 27.0.1.1이다."
+    }
+  ],
+  "not_affected_branches": [
+    {
+      "branch": "11",
+      "quote": "JDK 11과 JDK 8은 영향을 받지 않는다."
+    },
+    {
+      "branch": "8",
+      "quote": "JDK 11과 JDK 8은 영향을 받지 않는다."
+    }
+  ],
+  "mitigation": {
+    "fact": "base64_intrinsics_enabled",
+    "safe_value": false,
+    "quote": "바로 업데이트할 수 없으면 -XX:-UseBASE64Intrinsics 옵션으로 해당 코드 경로를 끌 수 있다."
+  },
+  "restart": {
+    "required": true,
+    "quote": "새 JDK를 설치해도 실행 중인 JVM은 재시작해야 바뀐다."
+  },
+  "unknowns": [
+    "공지에는 Temurin 수정 버전만 있다. 다른 JDK 벤더(Oracle, Corretto, Zulu 등)의 수정 버전은 알 수 없다.",
+    "'17 이상'이라고만 되어 있어 수정 버전이 없는 계열(18~20, 22~24, 26 등)을 어떻게 처리할지 알 수 없다. 수정판이 없으니 취약으로 보고 지원되는 계열로 올려야 할 수 있다.",
+    "AVX-512 VBMI 지원 CPU에서만 해당한다는 조건은 지금 있는 서버 사실값으로 확인할 수 없다. CPU 기능을 확인하지 못했으면 영향이 있다고 본다.",
+    "x64가 아닌 아키텍처(aarch64 등)가 영향을 받는지는 공지에 명시적으로 나와 있지 않다.",
+    "영향을 받는 버전 범위의 정확한 하한(각 계열의 어느 패치부터 해당하는지)이 공지에 없다."
+  ],
+  "suspicious_instructions": []
+}
